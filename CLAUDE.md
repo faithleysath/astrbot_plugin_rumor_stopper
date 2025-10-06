@@ -352,6 +352,13 @@ print(f"平台：{platform_info.name} - {platform_info.description}")
 
 ### 事件过滤器体系
 
+**重要导入说明：**
+```python
+from astrbot.api.event import filter, AstrMessageEvent
+# 注意：所有枚举类型（EventMessageType、PlatformAdapterType、PermissionType等）
+# 都是 filter 模块内部的，无需单独导入，通过 filter.枚举名 访问
+```
+
 #### 指令过滤器
 **重要提示：指令不能带空格，否则 AstrBot 会将其解析到第二个参数**
 
@@ -415,7 +422,11 @@ async def help_handler(self, event: AstrMessageEvent):
 ```
 
 #### 消息类型过滤器
+**重要提示：** EventMessageType、PlatformAdapterType、PermissionType 都是 filter 模块内部的枚举，无需单独导入，通过 `filter.枚举名` 访问。
+
 ```python
+from astrbot.api.event import filter, AstrMessageEvent
+
 @filter.event_message_type(filter.EventMessageType.ALL)
 async def all_messages(self, event: AstrMessageEvent):
     """接收所有消息"""
@@ -558,6 +569,7 @@ ComponentTypes = {
 ```python
 from astrbot.api.event import filter
 
+# EventMessageType 是 filter 模块内部的枚举
 class EventMessageType(Enum):
     ALL = "all"                      # 接收所有消息类型
     PRIVATE_MESSAGE = "private"      # 仅私聊消息
@@ -568,10 +580,13 @@ class EventMessageType(Enum):
 async def handle_group_message(self, event: AstrMessageEvent):
     # 仅处理群聊消息
     pass
+
+# 注意：不需要单独导入 EventMessageType，它通过 filter 模块访问
 ```
 
 #### PlatformAdapterType 平台适配器类型枚举
 ```python
+# PlatformAdapterType 也是 filter 模块内部的枚举
 class PlatformAdapterType(Enum):
     AIOCQHTTP = "aiocqhttp"          # QQ个人号
     QQOFFICIAL = "qqofficial"        # QQ官方接口
@@ -587,10 +602,13 @@ class PlatformAdapterType(Enum):
 async def handle_qq_platforms(self, event: AstrMessageEvent):
     # 处理QQ相关平台
     pass
+
+# 注意：同样无需单独导入，通过 filter.PlatformAdapterType 访问
 ```
 
 #### PermissionType 权限类型枚举
 ```python
+# PermissionType 同样是 filter 模块内部的枚举
 class PermissionType(Enum):
     ADMIN = "admin"                  # 仅管理员
     MEMBER = "member"                # 所有用户（默认）
@@ -601,6 +619,8 @@ class PermissionType(Enum):
 async def admin_command(self, event: AstrMessageEvent):
     # 仅管理员可用
     pass
+
+# 注意：同样无需单独导入，通过 filter.PermissionType 访问
 ```
 
 ### 调试消息结构
